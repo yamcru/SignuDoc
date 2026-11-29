@@ -5,11 +5,11 @@ import { PublicDocumentShell } from "@/components/layout/public-document-shell";
 import { requireHostedMode } from "@/lib/hosted-pages";
 import { buildLegalContactParts } from "@/lib/legal";
 import { findPublicSupportAddress } from "@/lib/public-contact";
+import { PRODUCT_NAME } from "@/lib/branding";
 
 export const metadata: Metadata = {
-  description:
-    "Read how SignuDoc collects, uses, shares, retains, and protects information for its public U.S. e-signature service.",
-  title: "Privacy Policy | SignuDoc",
+  description: `Read how ${PRODUCT_NAME} collects, uses, shares, retains, and protects information for its public U.S. e-signature service.`,
+  title: `Privacy Policy | ${PRODUCT_NAME}`,
 };
 
 export default async function PrivacyPage() {
@@ -19,7 +19,7 @@ export default async function PrivacyPage() {
 
   return (
     <PublicDocumentShell
-      description="This Privacy Policy describes the categories of information SignuDoc collects, how we use and share that information, the rights available to users, and how to contact us with privacy requests."
+      description={`This Privacy Policy describes the categories of information ${PRODUCT_NAME} collects, how we use and share that information, the rights available to users, and how to contact us with privacy requests.`}
       lastUpdated="March 25, 2026"
       title="Privacy Policy"
     >
@@ -28,16 +28,17 @@ export default async function PrivacyPage() {
           1. Scope and service design
         </h2>
         <p>
-          SignuDoc is a U.S.-focused electronic-signature service designed for
-          ordinary business agreements and similar commercial workflows. This
-          Privacy Policy applies to account holders, signers, website visitors,
-          and support contacts who interact with SignuDoc.
+          {PRODUCT_NAME} is a U.S.-focused electronic-signature service designed
+          for ordinary business agreements and similar commercial workflows.
+          This Privacy Policy applies to account holders, signers, website
+          visitors, and support contacts who interact with {PRODUCT_NAME}.
         </p>
         <p>
-          SignuDoc is not intended for legally required consumer disclosure
-          workflows that need a separate E-SIGN consumer-consent process. If a
-          sender uses SignuDoc outside that scope, the sender remains
-          responsible for making sure the workflow is legally appropriate.
+          {PRODUCT_NAME} is not intended for legally required consumer
+          disclosure workflows that need a separate E-SIGN consumer-consent
+          process. If a sender uses {PRODUCT_NAME} outside that scope, the
+          sender remains responsible for making sure the workflow is legally
+          appropriate.
         </p>
       </section>
 
@@ -70,8 +71,8 @@ export default async function PrivacyPage() {
           </li>
           <li>
             <strong>Support and communications data</strong>, such as emails you
-            send to SignuDoc, account-closure requests, privacy requests, and
-            feedback about accessibility or product issues.
+            send to {PRODUCT_NAME}, account-closure requests, privacy requests,
+            and feedback about accessibility or product issues.
           </li>
           <li>
             <strong>Cookies and local state</strong>, such as authentication
@@ -94,9 +95,9 @@ export default async function PrivacyPage() {
           <li>browse or interact with the website.</li>
         </ul>
         <p>
-          We also generate information automatically when SignuDoc records audit
-          events, sends transactional emails, secures sessions, enforces rate
-          limits, or stores completed records.
+          We also generate information automatically when {PRODUCT_NAME} records
+          audit events, sends transactional emails, secures sessions, enforces
+          rate limits, or stores completed records.
         </p>
       </section>
 
@@ -127,20 +128,20 @@ export default async function PrivacyPage() {
           5. How we share information
         </h2>
         <p>
-          We may share information with service providers that help us operate
-          SignuDoc, such as providers for authentication, cloud storage, email
-          delivery, hosting, infrastructure, logging, security, and customer
-          support.
+          We may share information with service providers that help us operate{" "}
+          {PRODUCT_NAME}, such as providers for authentication, cloud storage,
+          email delivery, hosting, infrastructure, logging, security, and
+          customer support.
         </p>
         <p>
           We may also disclose information when reasonably necessary to comply
-          with law, respond to legal process, protect the rights or safety of
-          SignuDoc, users, or the public, or in connection with a merger,
+          with law, respond to legal process, protect the rights or safety of{" "}
+          {PRODUCT_NAME}, users, or the public, or in connection with a merger,
           acquisition, financing, or asset sale.
         </p>
         <p>
-          SignuDoc is not built as an advertising-supported service. If that
-          changes, we will update this Privacy Policy before using personal
+          {PRODUCT_NAME} is not built as an advertising-supported service. If
+          that changes, we will update this Privacy Policy before using personal
           information in a materially different way.
         </p>
       </section>
@@ -174,11 +175,11 @@ export default async function PrivacyPage() {
           7. Security
         </h2>
         <p>
-          SignuDoc uses administrative, technical, and physical safeguards that
-          are designed to protect personal information, including authenticated
-          access controls, audit logging, rate limiting, security headers, and
-          cloud-storage controls. No system is perfectly secure, and we cannot
-          guarantee absolute security.
+          {PRODUCT_NAME} uses administrative, technical, and physical safeguards
+          that are designed to protect personal information, including
+          authenticated access controls, audit logging, rate limiting, security
+          headers, and cloud-storage controls. No system is perfectly secure,
+          and we cannot guarantee absolute security.
         </p>
       </section>
 
@@ -187,8 +188,8 @@ export default async function PrivacyPage() {
           8. Your privacy rights
         </h2>
         <p>
-          Depending on where you live and the nature of your relationship with
-          SignuDoc, you may have rights to:
+          Depending on where you live and the nature of your relationship with{" "}
+          {PRODUCT_NAME}, you may have rights to:
         </p>
         <ul className="list-disc space-y-2 pl-6">
           <li>know or access the personal information we hold about you;</li>
@@ -242,7 +243,7 @@ export default async function PrivacyPage() {
           10. Cookies and local storage
         </h2>
         <p>
-          SignuDoc uses cookies and similar technologies primarily for
+          {PRODUCT_NAME} uses cookies and similar technologies primarily for
           authentication, session continuity, security, and basic application
           state. We may also store limited local settings needed to make the app
           usable, such as interface preferences and page state for active
@@ -257,14 +258,14 @@ export default async function PrivacyPage() {
           11. Children and international use
         </h2>
         <p>
-          SignuDoc is not directed to children under 13, and we do not knowingly
-          collect personal information from children through the service. If you
-          believe a child provided personal information to us, contact us so we
-          can review and address the issue.
+          {PRODUCT_NAME} is not directed to children under 13, and we do not
+          knowingly collect personal information from children through the
+          service. If you believe a child provided personal information to us,
+          contact us so we can review and address the issue.
         </p>
         <p>
-          SignuDoc is operated for U.S.-focused business use. If you access the
-          service from outside the United States, you understand that
+          {PRODUCT_NAME} is operated for U.S.-focused business use. If you
+          access the service from outside the United States, you understand that
           information may be processed and stored in the United States or other
           locations where our service providers operate.
         </p>

@@ -210,7 +210,7 @@ test("a new install is set up, a sender sends a PDF and a recipient signs it", a
     await saveOrganization.click();
     await expect(notice).toBeVisible();
     await expect(notice).toContainText("U.S. E-SIGN Act");
-    await expect(notice).toContainText("Nothing in SignuDoc");
+    await expect(notice).toContainText("Nothing in ClarityOS Documents");
     await notice.getByRole("button", { name: "Cancel" }).click();
     await expect(notice).toBeHidden();
     await expect(
@@ -294,11 +294,10 @@ test("a new install is set up, a sender sends a PDF and a recipient signs it", a
         ).toHaveCount(0);
       }
 
-      // The product's own link goes to its repository. There is no site
-      // run by the project to send anyone to.
+      // The footer carries no "Powered by" link.
       await expect(
-        footer.getByRole("link", { name: "Powered by SignuDoc" }),
-      ).toHaveAttribute("href", "https://github.com/NYLLON-SOFTWARE/SignuDoc");
+        footer.getByRole("link", { name: /Powered by/ }),
+      ).toHaveCount(0);
     }
 
     // A signer with a question is sent to the organization's own address.
@@ -340,7 +339,7 @@ test("a new install is set up, a sender sends a PDF and a recipient signs it", a
 
     // Emails carry the organization's name, not the product's.
     expect(verificationEmail.text).toContain(
-      `Sent by ${ORGANIZATION_NAME} using SignuDoc.`,
+      `Sent by ${ORGANIZATION_NAME} using ClarityOS Documents.`,
     );
 
     await page.goto(
@@ -1832,7 +1831,7 @@ test("an administrator makes an API key and a webhook, an app sends and download
 
   await test.step("a webhook endpoint is added in Settings, and its test event arrives signed", async () => {
     await page
-      .getByPlaceholder("https://app.example.com/webhooks/signudoc")
+      .getByPlaceholder("https://app.example.com/webhooks/documents")
       .fill(receiver.url);
     await page
       .getByPlaceholder("What this endpoint is for")

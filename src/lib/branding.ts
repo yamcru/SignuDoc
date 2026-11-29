@@ -3,16 +3,36 @@ import type { ResolvedSettings } from "./settings.ts";
 
 // What an install calls itself.
 //
+// The product name is "ClarityOS Documents" unless NEXT_PUBLIC_PRODUCT_NAME
+// says otherwise. It is read when the app is built, so the same name shows
+// on the server and in the browser; redeploy after changing it.
+//
 // A neutral install (the default) carries the name of the organization that
-// runs it, links to that organization's own terms and privacy policy, and
-// says "Powered by SignuDoc" in the footer. Hosted mode (HOSTED_MODE=1) is
-// SignuDoc run as a public service: its own name, landing page and legal
-// pages. An install's own logo and color are not used there.
+// runs it, falling back to the product name until one is set, and links to
+// that organization's own terms and privacy policy. Hosted mode
+// (HOSTED_MODE=1) is the product run as a public service: its own name,
+// landing page and legal pages. An install's own logo and color are not
+// used there.
 
-export const SIGNUDOC_NAME = "SignuDoc";
-// The project's home is its repository. There is no SignuDoc-run site that
-// an install should send its visitors to, and no address there to write to.
-export const SIGNUDOC_URL = "https://github.com/NYLLON-SOFTWARE/SignuDoc";
+export const DEFAULT_PRODUCT_NAME = "ClarityOS Documents";
+
+export function resolveProductName(value: string | undefined): string {
+  return value?.trim().slice(0, 80) || DEFAULT_PRODUCT_NAME;
+}
+
+// Spelled out in full so the build can put the value in its place.
+export const PRODUCT_NAME = resolveProductName(
+  process.env.NEXT_PUBLIC_PRODUCT_NAME,
+);
+
+/**
+ * Where the settings pages link for the API, webhook and embedding guides.
+ * NEXT_PUBLIC_DOCS_URL points them at a copy of the docs folder of your own.
+ */
+export const DOCS_BASE_URL = (
+  process.env.NEXT_PUBLIC_DOCS_URL?.trim() ||
+  "https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs"
+).replace(/\/+$/, "");
 
 /** Where the install's logo is served. Public: it is shown to signers. */
 export const BRAND_LOGO_PATH = "/api/brand/logo";
@@ -33,7 +53,7 @@ export function buildBrandLogoPath(version: string): string {
 }
 
 export type Branding = {
-  /** The install's own color as "#rrggbb", or null for the default violet. */
+  /** The install's own color as "#rrggbb", or null for the default blue. */
   brandColor: string | null;
   /** Where "Contact" should point: a page on this site, or null. */
   contactUrl: string | null;
@@ -54,7 +74,7 @@ export type Branding = {
   termsUrl: string | null;
 };
 
-/** SignuDoc under its own name. Also what a page shows before it knows better. */
+/** The product under its own name. Also what a page shows before it knows better. */
 export const HOSTED_BRANDING: Branding = {
   brandColor: null,
   contactUrl: "/contact",
@@ -62,7 +82,7 @@ export const HOSTED_BRANDING: Branding = {
   logoUrl: null,
   organizationName: null,
   privacyUrl: "/privacy",
-  productName: SIGNUDOC_NAME,
+  productName: PRODUCT_NAME,
   signupAvailable: true,
   supportAddress: null,
   termsUrl: "/terms",
@@ -94,7 +114,7 @@ export function buildBranding(settings: ResolvedSettings): Branding {
         : buildBrandLogoPath(settings.logoVersion),
     organizationName,
     privacyUrl: settings.privacyUrl,
-    productName: organizationName ?? SIGNUDOC_NAME,
+    productName: organizationName ?? PRODUCT_NAME,
     signupAvailable,
     supportAddress: settings.supportAddress,
     termsUrl: settings.termsUrl,

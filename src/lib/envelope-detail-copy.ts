@@ -1,6 +1,7 @@
 import type { EnvelopeDelivery } from "./schemas/envelope.ts";
 import { formatReminderInterval } from "./services/reminders.ts";
 import type { EnvelopeStatus } from "./types/domain.ts";
+import { PRODUCT_NAME } from "./branding.ts";
 
 /**
  * Explains what happened (or will happen) to copy recipients on the sender's
@@ -23,14 +24,14 @@ export function describeCopyRecipientDelivery(status: EnvelopeStatus): string {
 
 /**
  * Automatic reminder status line on the sender's envelope detail page.
- * Embedded envelopes never receive reminders from SignuDoc.
+ * Embedded envelopes never receive automatic reminders.
  */
 export function describeAutomaticReminders(input: {
   delivery?: EnvelopeDelivery;
   reminderIntervalDays: number | null;
 }): string {
   if (input.delivery === "embedded") {
-    return "SignuDoc does not send automatic reminders for embedded envelopes.";
+    return `${PRODUCT_NAME} does not send automatic reminders for embedded envelopes.`;
   }
 
   return input.reminderIntervalDays === null

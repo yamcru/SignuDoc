@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { PRODUCT_NAME } from "@/lib/branding";
 
 import "./globals.css";
 
@@ -13,9 +14,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SignuDoc",
-  description:
-    "Free e-signature software for small businesses. Upload, send, sign — no enterprise circus required.",
+  title: PRODUCT_NAME,
+  description: `${PRODUCT_NAME}: send documents for signature and track them to completion, part of the ClarityOS workspace.`,
+  applicationName: PRODUCT_NAME,
   icons: {
     icon: "/icon.svg",
   },

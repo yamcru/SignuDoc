@@ -1,4 +1,4 @@
-import { type Branding } from "./branding.ts";
+import { type Branding, PRODUCT_NAME } from "./branding.ts";
 import {
   formatDeadline,
   isEnvelopeExpired,
@@ -310,7 +310,7 @@ function getAutomaticReminderObstacle(
   now: number,
 ): string | null {
   if (envelope.delivery === "embedded") {
-    return "This envelope is signed in another app, so SignuDoc does not send automatic reminders for it.";
+    return `This envelope is signed in another app, so ${PRODUCT_NAME} does not send automatic reminders for it.`;
   }
 
   if (envelope.reminderIntervalDays === null) {
@@ -402,7 +402,7 @@ async function persistReminder(
     // retire the link that app holds.
     if (persistedEnvelope.delivery === "embedded") {
       throw new ReminderMutationError(
-        "This envelope is signed in another app, so SignuDoc does not email its signers.",
+        `This envelope is signed in another app, so ${PRODUCT_NAME} does not email its signers.`,
         409,
       );
     }
@@ -696,7 +696,7 @@ export async function sendManualEnvelopeNudge(
   // would also retire the link that app holds.
   if (await isEmbeddedEnvelope(envelopeId, database, userId)) {
     throw new ReminderMutationError(
-      "This envelope is signed in another app, so SignuDoc does not email its signers.",
+      `This envelope is signed in another app, so ${PRODUCT_NAME} does not email its signers.`,
       409,
     );
   }

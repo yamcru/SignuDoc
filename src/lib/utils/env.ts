@@ -248,9 +248,9 @@ export function hasEnv(
 }
 
 /**
- * Hosted mode is for running SignuDoc as a public service under its own
- * name: the landing page, the built-in legal and contact pages, and the
- * SignuDoc name everywhere. Without it an install is neutral and carries
+ * Hosted mode is for running the product as a public service under its own
+ * name (PRODUCT_NAME in branding.ts): the landing page, the built-in legal
+ * and contact pages, and the product name everywhere. Without it an install is neutral and carries
  * the name of the organization that runs it.
  */
 export function isHostedMode(env: EnvSource = process.env): boolean {

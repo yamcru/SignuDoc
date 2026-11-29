@@ -25,6 +25,7 @@ import {
   ENVELOPE_REMINDER_DAY_OPTIONS,
 } from "@/lib/types/domain";
 import { getSignerPalette } from "./signer-palette";
+import { PRODUCT_NAME } from "@/lib/branding";
 
 const envelopeSteps = ["Upload", "Signers", "Place fields", "Review"];
 const redirectDelayMs = 1200;
@@ -81,7 +82,7 @@ function describeSignatureLevel(level: SignatureLevel, providerName: string) {
     case "qualified":
       return `Qualified electronic signatures through ${providerName}`;
     default:
-      return "SignuDoc signatures";
+      return `${PRODUCT_NAME} signatures`;
   }
 }
 
@@ -489,7 +490,7 @@ export function ReviewShell({
                   <p className="notice notice-danger mt-3" role="alert">
                     These signatures are added one after another, so signers
                     cannot sign at the same time. Give each signer their own
-                    step, or choose SignuDoc signatures.
+                    step, or choose {PRODUCT_NAME} signatures.
                   </p>
                 ) : null}
               </div>

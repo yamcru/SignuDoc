@@ -8,14 +8,14 @@ import {
   type WebhookEventType,
 } from "@/lib/webhooks/events";
 import type { WebhookDeliverySummary } from "@/lib/webhooks/log";
+import { DOCS_BASE_URL } from "@/lib/branding";
 
 // Webhook endpoints: where the install tells other apps that an envelope
 // changed. Administrators only. A signing secret is shown once, right after
 // it is made, and never again.
 
 const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
-const WEBHOOK_DOCS_URL =
-  "https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/api.md#webhooks";
+const WEBHOOK_DOCS_URL = `${DOCS_BASE_URL}/api.md#webhooks`;
 
 const EVENT_LABELS: Record<WebhookEventType, string> = {
   "envelope.completed": "Completed",
@@ -535,7 +535,7 @@ export function WebhooksPanel() {
             maxLength={2048}
             name="webhook-url"
             onChange={(event) => setUrl(event.target.value)}
-            placeholder="https://app.example.com/webhooks/signudoc"
+            placeholder="https://app.example.com/webhooks/documents"
             value={url}
           />
         </label>
