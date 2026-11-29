@@ -1,231 +1,100 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="SignuDoc: e-signatures you actually own. Open source and MIT licensed. Send, sign and seal documents from your own Vercel account, at $0 per seat. Shown: a signer drawing a signature on a consulting agreement, and both signers marked Signed.">
+  <img src="docs/images/clarityos-documents-banner.png" alt="ClarityOS Documents: send, sign and seal documents, part of the ClarityOS workspace.">
 </p>
+
+# ClarityOS Documents
+
+The document-signing module of **ClarityOS**, the AI operations workspace for small and medium businesses. Upload a PDF, place fields, send signing links, and keep the sealed, signed copy with its certificate of completion. It runs on your own Vercel account, with a Neon Postgres database, a private Vercel Blob store and Resend for email.
 
 <p align="center">
-  An e-signature app for your own organization, on your own Vercel account.<br>
-  Upload a PDF, place fields, send signing links, and keep the sealed, signed copy with its audit certificate.
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyamcru%2FSignuDoc&project-name=clarityos-documents&repository-name=clarityos-documents&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22resend%22%2C%22productSlug%22%3A%22resend-email%22%2C%22protocol%22%3A%22messaging%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D&demo-title=ClarityOS%20Documents&demo-description=The%20document-signing%20module%20of%20ClarityOS.%20Upload%20a%20PDF%2C%20place%20fields%2C%20send%20signing%20links%2C%20and%20keep%20the%20sealed%20copy%20with%20its%20certificate%20of%20completion.&demo-url=https%3A%2F%2Fgithub.com%2Fyamcru%2FSignuDoc&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2Fyamcru%2FSignuDoc%2Fmain%2Fdocs%2Fimages%2Fclarityos-documents-banner.png"><img src="docs/images/deploy-to-vercel.svg" alt="Deploy to Vercel" height="32"></a>
 </p>
 
-<p align="center">
-  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNYLLON-SOFTWARE%2FSignuDoc&project-name=signudoc&repository-name=signudoc&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22resend%22%2C%22productSlug%22%3A%22resend-email%22%2C%22protocol%22%3A%22messaging%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D&demo-title=SignuDoc&demo-description=Your%20own%20e-signature%20site.%20Upload%20a%20PDF%2C%20place%20fields%2C%20send%20signing%20links%2C%20and%20keep%20the%20signed%20copy%20with%20its%20audit%20certificate.&demo-url=https%3A%2F%2Fgithub.com%2FNYLLON-SOFTWARE%2FSignuDoc&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2FNYLLON-SOFTWARE%2FSignuDoc%2Fmain%2Fdocs%2Fimages%2Fbanner.png"><img src="docs/images/deploy-to-vercel.svg" alt="Deploy to Vercel" height="32"></a><br>
-  <sub>or <a href="docs/deploy-with-an-agent.md">copy this to your LLM</a></sub>
-</p>
-
-<p align="center">
-  <a href="#everything-it-takes-to-get-a-document-signed">Features</a> ·
-  <a href="#signudoc-and-docusign-side-by-side">SignuDoc vs DocuSign</a> ·
-  <a href="#what-it-costs">What it costs</a> ·
-  <a href="#get-started">Get started</a> ·
-  <a href="docs/self-hosting.md">Self-hosting guide</a>
-</p>
-
-## Why SignuDoc
-
-**No seats to pay for.** SignuDoc is open source, and the Deploy button sets it up on free plans from Vercel, Neon and Resend, which carry about 250 documents a month for $0. A 15-person team pays DocuSign $8,100 a year for Business Pro seats, or $5,400 for Standard. SignuDoc costs the same whether one person sends or fifty.
-
-**No envelope allowance to watch.** DocuSign's Standard and Business Pro plans include 100 envelopes per user per year. SignuDoc has no limit of its own. What you can send depends on your hosting plans, and the free ones carry about 250 documents a month.
-
-**Your documents stay in your accounts.** PDFs live in a private Vercel Blob store and everything else in a Neon Postgres database, both in your name and in the region you choose. Nobody else hosts your agreements, and the code is yours to read, change and run.
-
-**Evidence anyone can check.** Every finished PDF and its audit certificate carry a PAdES seal that PDF readers check for changes, the audit trail is hash-chained so an edited or deleted row shows, and anyone holding a copy can check it on the install's public Verify page.
-
-**One click, nothing to look after.** The Deploy button creates the database, the file store and email for you, on free plans. There are no servers to patch, and every push to your copy deploys again.
-
-## Everything it takes to get a document signed
-
-<p align="center">
-  <img src="docs/images/how-it-works.png" alt="How it works. 1: upload a PDF and place the fields. 2: signers open a link from their email and type or draw a signature, on any device. 3: everyone gets the sealed PDF and its audit certificate.">
-</p>
-
-### Prepare a document in minutes
-
-Upload a PDF, add up to 25 signers in the order they sign, or have some of them sign at the same time, and add people who only receive the finished copy. Then place fields where they belong: signature, initials, date, name, text, number, checkbox, dropdown and radio buttons, each required or optional and each tied to one signer.
-
-![Placing signature, date and dropdown fields for two signers on a master services agreement](docs/images/prepare.png)
-
-<p align="center">
-  <sub>The organization, people and documents in these screenshots are made up.</sub>
-</p>
-
-### Signing without an account
-
-Each signer gets a link by email, agrees to use electronic records, and signs with a typed or drawn signature on any phone, tablet or computer. Fields from earlier signers stay visible and locked. Signers can download the document before they sign, or decline with a reason, and the sender is told.
-
-![Jordan Lee signing a consulting agreement with a drawn signature, with the earlier signer's signature locked](docs/images/signing.png)
-
-### Know who is signing
-
-For documents that need more than an email link, ask a signer for an access code you give them yourself, or have SignuDoc email a one-time code when they open the link. The audit certificate records how each signer was checked, with their IP address and browser.
-
-### Follow every envelope
-
-The dashboard shows each document as a card with its first page, its status (draft, sent, completed, declined, voided or expired) and who it waits on, with search and a status filter. Each envelope has its own signing deadline, from 3 to 90 days, which you can change while it is out, and automatic reminders every 1, 2, 3 or 7 days, on top of the reminder you can send by hand. If a signer's email address was wrong, correct it after sending: the old link stops working and the new address gets a fresh invitation. A finished envelope can be copied into a new draft with the same document, signers and fields.
-
-![The dashboard: the Mine and Everyone's switch, and six documents as cards, with drafts, a sent offer letter, an NDA one of two signed, and completed agreements](docs/images/dashboard.png)
-
-![A sent NDA: Void, Send reminder, Copy to new draft and Export audit trail, its deadline, reminders and Save as template, the two signers with Change for the one still to sign, and the timeline](docs/images/envelope.png)
-
-### Templates for the documents you send every week
-
-Open any envelope and choose Save as template. The template keeps the document, the fields and the signing order, with roles instead of names. Using it asks who signs this time and opens a draft ready to send. Send to many takes a CSV of names and addresses and sends one envelope per row.
-
-### Send from your other apps
-
-Your own apps can send documents through SignuDoc's API. An administrator makes a key under Settings, and one call creates an envelope from a PDF with its signers and fields, and sends it. Signed webhooks tell your app when an envelope is sent, viewed, signed, completed, declined, voided or expires. Embedded signing shows the signing page inside your own site, for the sites an administrator allows. The [API guide](docs/api.md) has the details, and `/api/v1/openapi.json` on your install describes every endpoint.
-
-### Sealed, certified, and checkable by anyone
-
-When the last signer finishes, SignuDoc builds the signed PDF and an audit certificate, seals both, and emails them to every signer and copy recipient. Names and text in Latin, Greek, Cyrillic, Chinese, Japanese and Korean scripts are drawn correctly. Anyone can drop a copy on the Verify page to see whether it is exactly the file the site produced; the file never leaves their device, only its fingerprint does.
-
-![The Verify page confirming that a signed contractor agreement is unchanged](docs/images/verify.png)
-
-### Your name, logo and color
-
-Signers see your organization, not SignuDoc. Give the install your name, logo and brand color, and they appear on the site, the signing pages and every email. Serve it at your own domain and link your own terms and privacy policy.
-
-![The same signing page in the organization's own green, with its logo](docs/images/branding.png)
-
-### Run by your administrators
-
-The first account is the administrator, and you can make more. Choose who may create an account: people at your email domains, nobody, or anyone. People who only sign never need one. Set how long finished documents are kept, and answer a signer who asks for their data with a built-in export or erasure tool.
-
-Administrators see every member's sent and finished envelopes in an "Everyone's" view of the dashboard, and can delete a finished one: it is deleted 14 days later, after the sender has been emailed, and any administrator can cancel in between. Drafts stay private to the person writing them.
-
-### Sign-in security, backups and audits
-
-- **Single sign-on** over OpenID Connect, with Okta, Microsoft Entra ID, Google Workspace and others, and password sign-in turned off if you want.
-- **Two-step sign-in** with an authenticator app and backup codes, which administrators can require of everyone who signs in with a password. Single sign-on relies on your identity provider's own check instead.
-- **Session limits and lockout**: sign people out after a time without use, and stop sign-in for an address after ten wrong passwords.
-- **A site audit trail** of sign-ins, role changes, deletions and settings, also written to the function logs as JSON so a Vercel log drain can deliver it to your SIEM.
-- **Daily backups** of the database and files to a second private Blob store, with a script that restores them. See [Backup and restore](docs/backup-and-restore.md).
-- **A SOC 2 pack** for organizations that put their install in an audit: a control map, vendor duties, questionnaire answers and sample policies, in [docs/soc2](docs/soc2/README.md).
-
-### On your phone
-
-SignuDoc works on small screens as well as large ones: check on your documents from your phone, and signers sign from theirs.
-
-<p align="center">
-  <img src="docs/images/phone.png" width="300" alt="The dashboard on a phone">
-</p>
-
-## SignuDoc and DocuSign, side by side
-
-DocuSign does more, and charges for it per user. SignuDoc does the everyday signing loop well, and it's yours. DocuSign's plans are as [DocuSign listed them](https://ecom.docusign.com/plans-and-pricing/esignature) in November 2026, for the US.
-
-<p align="center">
-  <img src="docs/images/compare.png" alt="SignuDoc and DocuSign eSignature side by side, each with a green check for: signing without an account; signing order and copy recipients; signature, initials, date, name, text and checkbox fields; dropdown and radio button fields (on DocuSign: Business Pro, $45 a seat); reusable templates; deadlines and automatic reminders; your own logo and brand color (on DocuSign: from Standard, $30 a seat); accounts for your whole team (on DocuSign: from Standard); consent to electronic records; audit trail and certificate of completion; a tamper-evident seal on the finished PDF; working on a phone; two-step sign-in; and single sign-on (on DocuSign: Enhanced, priced by sales). To tick every box on DocuSign you need Enhanced; Business Pro, at $45 per user a month, ticks all but single sign-on.">
-</p>
-
-<p align="center">
-  <img src="docs/images/only-signudoc.png" alt="Six things DocuSign doesn't offer: open source (DocuSign is closed source), runs in your own cloud (DocuSign runs only in its own), no per-seat fees (DocuSign charges $30 or $45 a seat a month), no envelope allowance (DocuSign includes 100 per user a year), every feature included (DocuSign splits them across four plans), and no cap on users (DocuSign's listed plans stop at 50).">
-</p>
-
-### Price and ownership
-
-|                                  | SignuDoc                                                         | DocuSign eSignature                                                                      |
-| -------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **Price**                        | Free and open source, on free plans from Vercel, Neon and Resend | $11 (Personal), $30 (Standard) or $45 (Business Pro) per user a month, on an annual plan |
-| **Envelopes**                    | No limit of its own. The free plans carry about 250 a month      | 5 a month on Personal, 100 per user a year on Standard and Business Pro                  |
-| **Where it runs**                | Your Vercel account, with your Neon database and Blob store      | DocuSign's cloud                                                                         |
-| **Where data is kept**           | The region you choose, the EU included                           | DocuSign's data centers, the EU included                                                 |
-| **Source code**                  | MIT license, on GitHub                                           | Closed                                                                                   |
-| **Your own domain and branding** | ✅ your domain, logo and color, in every install                 | Logo and colors from Standard                                                            |
-
-### The signing loop
-
-|                                              | SignuDoc                                                                                                                    | DocuSign eSignature                                                          |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| **Signing without an account**               | ✅                                                                                                                          | ✅                                                                           |
-| **Signing order**                            | ✅ in order, at the same time, or mixed, up to 25 signers                                                                   | ✅ in order, at the same time, or mixed                                      |
-| **People who only get a copy**               | ✅                                                                                                                          | ✅ and more roles: approvers, editors, in-person signers                     |
-| **Field types**                              | ✅ signature, initials, date, name, text, number, checkbox, dropdown, radio, each required or optional                      | ✅ more types; dropdown, radio and signer attachments need Business Pro      |
-| **Templates**                                | ✅                                                                                                                          | ✅ from Personal, shared from Standard                                       |
-| **Send one template to many from a CSV**     | ✅ one envelope per row, up to 200 a batch                                                                                  | ✅ bulk send on Business Pro                                                 |
-| **Deadlines and automatic reminders**        | ✅                                                                                                                          | ✅                                                                           |
-| **Access code and emailed one-time code**    | ✅                                                                                                                          | ✅ plus SMS, phone, knowledge-based questions and ID checks, as paid add-ons |
-| **Consent to electronic records**            | ✅ versioned, recorded in the audit trail                                                                                   | ✅                                                                           |
-| **Sealed PDF and certificate of completion** | ✅ PAdES seal, self-signed by default or your own trusted certificate, long-term validation (B-LTA) with a timestamp server | ✅ seal trusted by PDF readers                                               |
-| **Audit trail**                              | ✅ hash-chained, and sent to your SIEM through a log drain                                                                  | ✅                                                                           |
-| **Checking a signed copy**                   | ✅ the seal in a PDF reader, and a public Verify page on your own site                                                      | ✅ the seal in a PDF reader                                                  |
-| **Retention rules and signer data requests** | ✅ built in                                                                                                                 | ✅                                                                           |
-| **Phones**                                   | ✅ in the browser                                                                                                           | ✅ native iPhone and Android apps                                            |
-| **Two-step sign-in**                         | ✅ authenticator app, and administrators can require it                                                                     | ✅                                                                           |
-| **Single sign-on**                           | ✅ OpenID Connect, in every install                                                                                         | ✅ SAML, on Enhanced, priced by sales                                        |
-| **API and webhooks**                         | ✅ an API with keys, signed webhooks, and signing inside your own site, in every install                                    | ✅ API plans from $50 a month                                                |
-
-### Where DocuSign does more
-
-|                                                         | SignuDoc                                                            | DocuSign eSignature                                   |
-| ------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------- |
-| **More than one document per envelope, and Word files** | — PDF only, one per envelope                                        | ✅                                                    |
-| **Web forms, payments**                                 | —                                                                   | ✅ on Business Pro                                    |
-| **Integrations**                                        | — none built in; connect your own apps through the API and webhooks | ✅ 1,000+, including Salesforce, Microsoft and Google |
-| **Languages**                                           | — signing pages in English                                          | ✅ signing in 44 languages                            |
-| **Advanced and qualified signatures (eIDAS)**           | With a provider you add: eID Easy or a CSC remote signing service   | ✅                                                    |
-| **HIPAA, 21 CFR Part 11, certifications**               | Part 11 mode and a SOC 2 pack; you validate and get audited         | ✅ on Enhanced or as add-ons                          |
-| **Support**                                             | GitHub issues                                                       | ✅ 24/7 on Enhanced                                   |
-
-If your agreements run through Salesforce, need SMS checks or ID document checks, or go out by the thousand in bulk, DocuSign earns its price. If you want to send everyday agreements, keep the evidence, and own the whole thing, SignuDoc is built for you.
-
-## What it costs
-
-SignuDoc is free, and the Deploy button puts it on free plans from Vercel, Neon and Resend. Those plans carry about **250 documents a month**, however many people send them, before anything costs money. That is the first row below, and the rows after it are what you pay once you pass it.
-
-| Documents sent in a year                                       | SignuDoc                                      | DocuSign Standard     | DocuSign Business Pro |
-| -------------------------------------------------------------- | --------------------------------------------- | --------------------- | --------------------- |
-| **3,000**: 250 a month, the most the free plans carry          | **$0**                                        | $10,800, for 30 seats | $16,200, for 30 seats |
-| **5,000**: the most DocuSign's listed plans include            | $240, for Vercel Pro                          | $18,000, for 50 seats | $27,000, for 50 seats |
-| **7,200**: 600 a month, the most Resend's free plan will email | $240                                          | Quoted by sales       | Quoted by sales       |
-| **More than that**                                             | $480, for Vercel Pro and Resend Pro, plus use | Quoted by sales       | Quoted by sales       |
-
-DocuSign includes 100 envelopes per user a year, so its price for a number of documents is the seats it takes to send them. SignuDoc has no seats. A team of 15, for example:
-
-<p align="center">
-  <img src="docs/images/price.png" alt="15 people, one year. DocuSign Business Pro: 15 seats at $45 a month each is $8,100 a year, with 1,500 envelopes included, and person 16 adds $540 a year. On DocuSign Standard, at $30 a seat, the same team pays $5,400 a year and goes without dropdown and radio fields. SignuDoc: $0 a year, about 250 documents a month on the free plans, and person 16 adds $0. It runs on the free plans of Vercel, Neon and Resend. Vercel keeps its free plan for personal, non-commercial use: a company on Vercel Pro pays $20 a month, whatever its size. That team keeps $8,100 a year, or $7,860 on Vercel Pro.">
-</p>
-
-### Where the $0 limit comes from
-
-Each free plan has its own monthly allowance, and the smallest one sets the limit:
-
-|                                                                                    | The free plan allows                        | Which carries                                                                                                                                                                                                              |
-| ---------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Files**, on [Vercel Blob](https://vercel.com/docs/vercel-blob/usage-and-pricing) | 2,000 uploads, 10,000 reads and 1 GB stored | **About 250 documents a month.** A two-signer document takes 7 to 9 uploads, from the first PDF to the sealed copy and its certificates, and about 20 reads. 1 GB keeps over 1,000 finished documents of a few pages each. |
-| **Email**, on [Resend](https://resend.com/pricing)                                 | 3,000 emails, and no more than 100 a day    | 600 two-signer documents a month, and 20 in one day. Each takes five emails: two invitations and three finished copies. Reminders and one-time codes are emails too.                                                       |
-| **Database**, on [Neon](https://neon.com/faqs/free-plan-limits-and-quotas)         | 1 GB and 100 compute hours                  | About 400 hours a month with the database awake. It sleeps when nobody is using the site.                                                                                                                                  |
-| **Hosting**, on Vercel Hobby                                                       | More than the rows above will use           | Any number of people. Vercel [limits Hobby to personal, non-commercial use](https://vercel.com/docs/limits/fair-use-guidelines).                                                                                           |
-
-Daily backups are off unless you turn them on. On Vercel Hobby a backup store in the same account shares the same free Blob storage. It holds about as much as the install's own files, plus copies of the database, so turning backups on leaves room for fewer than half as many finished documents.
-
-None of these plans bills you for going over. It stops instead: files cannot be read, email is not sent, or the database pauses. The monthly allowances come back when the month turns over. The two 1 GB limits do not, because stored files and database rows stay until they are deleted: make room by deleting old documents, or by setting how long finished documents are kept under Settings, Organization. Better still, move up before you reach a limit, not after.
-
-### Past the free plans
-
-- **Vercel Pro is $20 a month** for the one person who deploys, whatever the size of the team. The people who send and sign need no Vercel seat. It lifts the file limits: Blob is then paid from the plan's $20 monthly credit, at $0.023 per GB a month. A company belongs on [Pro](https://vercel.com/docs/plans/pro-plan) from the start, because of Vercel's rule for Hobby.
-- **Resend Pro is $20 a month** for 50,000 emails, with no daily limit.
-- **Neon's Launch plan** charges for what the database uses, with no monthly minimum.
-- **Your own domain**, if you want one, costs whatever your registrar charges. Vercel Pro includes one free for the first year.
-
-DocuSign's figures are its US list prices for annual plans in November 2026: $30 a user a month on Standard and $45 on Business Pro. Those plans stop at 50 users, and larger ones are quoted. The document counts are estimates for two signers and PDFs of a few pages; more signers, longer documents and reminders use more. Prices and free plans change, so check them before you quote these.
-
-## Get started
-
-### Deploy to Vercel
-
-1. **Click Deploy to Vercel** above, and sign in to Vercel. It copies SignuDoc into your GitHub account and builds your site from that copy.
-2. **Add the three things Vercel offers to create**, each on a free plan: [Resend](https://resend.com) for email, a [Neon](https://neon.com) Postgres database, and a private [Vercel Blob](https://vercel.com/docs/vercel-blob) store.
-3. **Click Deploy.** The build creates the database tables by itself. If Vercel stops with "One or more integration resources failed to provision", nothing is wrong with your copy: Resend was still checking its domain. Wait a minute or two, refresh the page, and click **Redeploy**. See [If the first deployment fails](docs/self-hosting.md#if-the-first-deployment-fails).
-4. **Open your new site.** Name your organization, give the email address people should write to for help, and create the first account, which is the administrator.
-5. **Set up the address you send from.** Under Settings, Organization, enter an address at your own domain. The site lists the DNS records to add and checks them for you.
-
-**Taking new versions.** Settings, SignuDoc, **Check for updates** tells you when a new release is out and what is in it. A workflow that comes with your copy then opens a pull request with the release in your GitHub repository; merge it and Vercel deploys the update. See [Keep your install up to date](docs/self-hosting.md#keep-your-install-up-to-date).
-
-**Deploying with an AI agent.** An agent that can use your browser can do all of this for you. Point it at [docs/deploy-with-an-agent.md](docs/deploy-with-an-agent.md), which lists every screen, what to choose, what to ask you, and how to retry.
-
-There is nothing to type in Vercel and no terminal to open. Until step 5 is done, email reaches only the address on your Resend account, so you can try the whole product straight away by sending a document to yourself. The [self-hosting guide](docs/self-hosting.md) covers your own domain, locking down a new install, keeping it up to date, running in the EU, and every optional setting.
-
-### Try it on your computer
+> ClarityOS Documents is based on [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) by Nyllon Software, used under the [MIT License](LICENSE).
+
+## What it does
+
+- **Prepare** a PDF for up to 25 signers, in order or at the same time, plus people who only receive the finished copy. Fields: signature, initials, date, name, text, number, checkbox, dropdown and radio buttons.
+- **Sign without an account.** Signers open a link from their email, agree to use electronic records, and type or draw a signature on any device. Optional access codes or emailed one-time codes.
+- **Track every envelope** with deadlines, automatic and manual reminders, signer corrections, templates and bulk send from a CSV.
+- **Seal and verify.** Finished PDFs and their certificate of completion carry a PAdES seal, the audit trail is hash-chained, and anyone can check a copy on the public `/verify` page.
+- **Integrate** through an API with keys, signed webhooks and embedded signing (`/api/v1/openapi.json` on your install).
+- **Administer** with SSO (OpenID Connect), two-step sign-in, session limits, retention rules, signer data export and erasure, daily backups, and an optional FDA 21 CFR Part 11 mode.
+
+## Branding
+
+The brand lives in one place, [`src/lib/branding.ts`](src/lib/branding.ts):
+
+| Setting                                     | Where                                   | Effect                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product name                                | `NEXT_PUBLIC_PRODUCT_NAME` (build time) | "ClarityOS Documents" when unset. Used for page titles, the web manifest, emails ("Sent by Acme using ClarityOS Documents."), the PDF certificate title and producer, the seal's app name, the API title and the settings pages.                                                                         |
+| Hosted or neutral                           | `HOSTED_MODE`                           | `1`: the product runs as a public service under its own name, with the landing page, built-in terms, privacy, accessibility and contact pages, and open sign-up. Unset: an install for one organization, which shows the organization's name (asked for at `/setup`) and falls back to the product name. |
+| Organization name, logo, color, legal links | Settings, Organization                  | Neutral installs only. Signers see these on the signing pages and in emails.                                                                                                                                                                                                                             |
+
+The default accent is a neutral blue (`#2b59c3`, in `src/app/globals.css` and `src/lib/brand-color.ts`), and the mark is the SVG in [`src/app/icon.svg`](src/app/icon.svg) and `BrandMark` in `src/components/layout/brand.tsx`. Replace both to use a final logo.
+
+## Deploy to Vercel
+
+1. **Click Deploy to Vercel** above (or, in Vercel, **Add New, Project** and import this repository). The button copies the repository into your GitHub account and asks Vercel to create the three stores below.
+2. **Add the stores** on the plans you want: [Resend](https://resend.com) for email, a [Neon](https://neon.com) Postgres database, and a **private** [Vercel Blob](https://vercel.com/docs/vercel-blob) store. When you import by hand, add them from the project's Storage and Integrations tabs instead. Each one sets its own environment variables.
+3. **Set the environment variables** in the table below that are marked as recommended, then **Deploy**. The build (`node db/migrate.mjs --optional && next build`, from `vercel.json`) creates the database tables.
+4. **Open the site** and complete `/setup`: organization name, support address and the first account, which becomes the administrator. Set `SETUP_TOKEN` first if the URL may be found before you get there.
+5. **Set the address you send from** under Settings, Organization. The site lists the DNS records to add at your domain and checks them.
+
+Vercel's Hobby plan is for personal, non-commercial use: a business deployment belongs on Vercel Pro. The daily cron jobs in `vercel.json` (retention, backup, webhook retries) run on either plan.
+
+### Environment variables for a production deploy
+
+Set by Vercel and its integrations (nothing to type):
+
+| Variable                                                                                                   | Set by                  | Purpose                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`, `DATABASE_URL_UNPOOLED`                                                                    | Neon integration        | Postgres. The unpooled URL is used for migrations. `POSTGRES_URL` / `POSTGRES_URL_NON_POOLING` work too. |
+| `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID`                                                                 | Vercel Blob store       | Private document storage. Its presence switches storage to Blob; it must be a **private** store.         |
+| `RESEND_API_KEY`                                                                                           | Resend integration      | Sending email. Required in production: there is no fallback that sends mail.                             |
+| `RESEND_EMAIL_DOMAIN`                                                                                      | Resend integration      | Pre-fills the sending domain on `/setup`.                                                                |
+| `VERCEL`, `VERCEL_ENV`, `VERCEL_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_BRANCH_URL`, `VERCEL_GIT_*` | Vercel system variables | The public URL when `APP_URL` is unset, and the deploy repository shown in Settings.                     |
+
+Recommended for production:
+
+| Variable                   | Purpose                                                                                                                                                                                                                                                                |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_SECRET`       | Session signing secret, at least 32 characters (`openssl rand -hex 32`). Unset, it is derived from the database password, so rotating that password signs everyone out and makes the install replace its self-signed seal key (documents sealed earlier still verify). |
+| `APP_URL`                  | The public HTTPS URL, such as `https://documents.example.com`. Unset on Vercel, the production domain is used.                                                                                                                                                         |
+| `CRON_SECRET`              | Bearer token Vercel sends on its cron calls; closes the internal cron routes to everyone else.                                                                                                                                                                         |
+| `SETUP_TOKEN`              | Makes `/setup` ask for this secret, so finding the URL first is not enough to become administrator.                                                                                                                                                                    |
+| `HOSTED_MODE`              | `1` for the public-service mode described under Branding. Leave unset for one organization.                                                                                                                                                                            |
+| `NEXT_PUBLIC_PRODUCT_NAME` | Product name, "ClarityOS Documents" when unset. Build time: redeploy after changing it.                                                                                                                                                                                |
+
+Optional:
+
+| Variable                                                                                                                                                                | Purpose                                                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_URL`                                                                                                                                                       | Auth base URL; defaults to `APP_URL`.                                                                                                                                                   |
+| `RESEND_FROM_EMAIL`, `SUPPORT_EMAIL`                                                                                                                                    | Fix the sender and support addresses from the environment instead of Settings.                                                                                                          |
+| `RESEND_REGION`                                                                                                                                                         | `us-east-1` (default), `eu-west-1`, `sa-east-1` or `ap-northeast-1`, for the sending domain the app creates.                                                                            |
+| `SEAL_P12_BASE64`, `SEAL_P12_PASSWORD`                                                                                                                                  | Seal finished PDFs with a CA-issued certificate (base64 PKCS#12). Unset, the install makes a self-signed seal key on first use, encrypted with a key derived from `BETTER_AUTH_SECRET`. |
+| `SEAL_TIMESTAMP_URL`                                                                                                                                                    | RFC 3161 timestamp server (for example `http://timestamp.digicert.com`); adds trusted time and long-term validation (PAdES B-LTA).                                                      |
+| `NEXT_PUBLIC_DOCS_URL`                                                                                                                                                  | Folder holding `api.md` that the API, webhook and embedding settings link to.                                                                                                           |
+| `UPDATE_CHECK_REPOSITORY`                                                                                                                                               | `owner/repo` whose GitHub releases Settings, Software checks against. Unset, release checks are off.                                                                                    |
+| `MAX_SIGNERS_PER_ENVELOPE`                                                                                                                                              | 1 to 100; 25 by default.                                                                                                                                                                |
+| `SSO_ISSUER`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET`, `SSO_NAME`, `PASSWORD_SIGN_IN`, `PASSWORD_SIGN_IN_ALLOWED_EMAILS`                                                   | Single sign-on over OpenID Connect (redirect URI `<site>/api/auth/callback/sso`), and optionally turning password sign-in off.                                                          |
+| `EIDEASY_CLIENT_ID`, `EIDEASY_SECRET`, `EIDEASY_API_URL`, `CSC_API_URL`, `CSC_CLIENT_ID`, `CSC_CLIENT_SECRET`, `CSC_PROVIDER_NAME`, `CSC_OAUTH_URL`, `SIGNING_PROVIDER` | Advanced or qualified (eIDAS) signatures through eID Easy or a CSC v2 provider.                                                                                                         |
+| `BACKUP_BLOB_READ_WRITE_TOKEN`, `BACKUP_KEEP_DAYS`                                                                                                                      | Daily backup to a second private Blob store, kept 30 days by default. See [Backup and restore](docs/backup-and-restore.md).                                                             |
+| `BOTID`                                                                                                                                                                 | `1` turns on Vercel BotID for sign-in, sign-up, password reset, contact and setup. Build time.                                                                                          |
+| `AUDIT_LOG`                                                                                                                                                             | `off` keeps audit rows out of the function logs (they are copied there for log drains by default).                                                                                      |
+| `PASSWORD_BREACH_CHECK`                                                                                                                                                 | `off` skips the Have I Been Pwned check at sign-up, for networks that cannot reach it.                                                                                                  |
+| `RETENTION_JOB_SECRET`                                                                                                                                                  | Like `CRON_SECRET`, for a scheduler of your own outside Vercel.                                                                                                                         |
+| `MIGRATE_ON_PREVIEW`                                                                                                                                                    | `1` runs migrations on preview builds too; only when previews have their own database branch.                                                                                           |
+| `STORAGE_DRIVER`, `STORAGE_LOCAL_DIR`, `EMAIL_DRIVER`, `EMAIL_CAPTURE_DIR`                                                                                              | Local development only. `EMAIL_DRIVER=capture` is refused on Vercel and in deployed production.                                                                                         |
+
+[`.env.example`](.env.example) has the same settings with comments, and the [self-hosting guide](docs/self-hosting.md) explains each in depth.
+
+### Updates from upstream
+
+The admin **Software** panel always shows the running version. It checks for new releases only when `UPDATE_CHECK_REPOSITORY` is set, so it never offers upstream SignuDoc releases by surprise. The `.github/workflows/update-signudoc.yml` workflow, which merges upstream releases into this repository as a pull request, now runs only when started by hand, or weekly when the repository variable `SIGNUDOC_SCHEDULED_UPDATES` is `1`. `SIGNUDOC_UPSTREAM` changes which repository it pulls from. Review such pull requests carefully: upstream changes to branded files will conflict with this rebrand.
+
+## Run it locally
 
 With Node.js 24 and Docker:
 
@@ -233,57 +102,26 @@ With Node.js 24 and Docker:
 npm install
 cp .env.example .env
 npm run db:start   # Postgres in Docker, with the schema applied
-npm run dev        # SignuDoc at http://localhost:3000
+npm run dev        # http://localhost:3000
 ```
 
-Files stay on disk and emails are written to `.data/outbox` instead of being sent, so you need no outside account. [Development](docs/development.md) says more.
-
-## Built on Vercel
-
-- **Vercel-native from end to end.** Next.js 16 on Vercel Functions, Neon Postgres and Resend from the Vercel Marketplace, private Vercel Blob storage with direct browser uploads, daily Vercel cron jobs for reminders, cleanup, backups and webhook retries, and optional [Vercel BotID](https://vercel.com/docs/botid).
-- **Secure by default.** Private file storage with no public URLs, a strict Content Security Policy, rate limits kept in Postgres, signing links that are hashed at rest, sign-in lockout, and a setup page that only the first visitor, or the holder of a `SETUP_TOKEN`, can use.
-- **Tested.** Unit tests, database tests against a real Postgres, and a browser test that sets up a fresh install, sends a document and signs it, run on every pull request.
-
-## Using SignuDoc for real agreements
-
-SignuDoc is not a law firm and does not give legal advice, and nothing here is a promise that a signature made with it will be accepted for a given purpose. It gives you the features that electronic signature laws such as the US ESIGN Act and UETA and the EU's eIDAS regulation look for in a simple electronic signature: each signer's consent to electronic records, a record of who signed, when and how, optional identity checks, and a sealed copy that shows any change. Whether that is enough for a particular document depends on the document, where you and the signers are, and how you use it. Ask a lawyer when it matters.
-
-Every install has a page at `/electronic-signatures` that says what it is for, and senders confirm it before each send. It is meant for ordinary business agreements, such as contracts, NDAs, statements of work, offer letters, purchase orders and approvals. It is **not** built for:
-
-- documents that need an advanced or qualified electronic signature (AdES or QES) under eIDAS, unless you add a signing provider (see below);
-- protected health information under HIPAA;
-- documents that many laws keep out of electronic signature, such as wills, family-law matters, court orders, notices of foreclosure, eviction, utility shut-off or insurance cancellation, and in most EU countries real estate transfers and documents that need a notary.
-
-For **advanced or qualified electronic signatures** under eIDAS, connect a signing provider: [eID Easy](https://eideasy.com), or a trust service provider's remote signing service that speaks the CSC API v2. A sender can then choose that signature type for an envelope, and each signer proves who they are at the provider and signs with a certificate in their own name. Every signature goes into the PDF in a revision of its own, so all of them stay valid, and the finished PDF gets long-term validation. The provider is a paid service outside Vercel, so it is optional, and the flow has been tested against stand-ins for both interfaces but not yet against the live services. [Signatures in the signers' own names](docs/self-hosting.md#signatures-in-the-signers-own-names-eidas-ades-and-qes) has the setup.
-
-For FDA 21 CFR Part 11 records, an administrator can turn on **Part 11 mode** under Settings. Signers then sign with their own accounts, whose identity an administrator has confirmed, give their password again at each signature, and see the meaning of their signature (approval, review, responsibility or authorship) printed beside it with their name and the time. Audit trails export as CSV, and finished records are never deleted on a timer. That covers the software's part only: validating your install, writing and following your own procedures, training your people and certifying your electronic signatures to the FDA stay with your organization. The [Part 11 validation pack](docs/part11/README.md) gives you starting documents for that: requirements, a traceability matrix, a risk assessment, qualification scripts, SOP templates and the FDA letter.
-
-Your install carries your organization's name, and your organization is responsible for how it is used: linking your own terms and privacy policy, keeping the support address pointed at a mailbox someone reads, choosing how long documents are kept, and answering signers' data requests. [Your responsibilities](docs/self-hosting.md#your-responsibilities) has the details.
+Files stay on disk and emails are written to `.data/outbox` instead of being sent. `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the checks CI runs; `npm run test:db` and `npm run test:e2e` need Postgres. See [Development](docs/development.md).
 
 ## Learn more
 
-- [Self-hosting guide](docs/self-hosting.md): deploying, first-run setup, what it costs, your own domain, updates, sign-in security and single sign-on, the EU, the seal, cleanup, rate limits, bot protection and every optional setting.
+The guides below come from the upstream project and still use its name in places; the behavior they describe applies to ClarityOS Documents.
+
+- [Self-hosting guide](docs/self-hosting.md): deploying, first-run setup, your own domain, sign-in security and SSO, the EU, the seal, cleanup, rate limits, bot protection and every optional setting.
 - [API guide](docs/api.md): API keys, the `/api/v1` endpoints, webhooks and embedded signing.
-- [Backup and restore](docs/backup-and-restore.md): daily backups to a second Blob store, and restoring one.
-- [SOC 2 pack](docs/soc2/README.md) and [Part 11 validation pack](docs/part11/README.md): starting documents for an audit or a validation.
-- [Deploying with an AI agent](docs/deploy-with-an-agent.md): every screen of the deploy, for an agent that uses your browser.
-- [Development](docs/development.md): running SignuDoc locally, storage, the database, email, tests and the code's layout.
+- [Backup and restore](docs/backup-and-restore.md), the [SOC 2 pack](docs/soc2/README.md) and the [Part 11 validation pack](docs/part11/README.md).
 - [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
 
-## License and credits
+## Electronic signatures and your responsibilities
 
-SignuDoc is [MIT licensed](LICENSE). Copyright © 2026 Nyllon Software. It redistributes third-party assets, including bundled fonts and PDF.js, under their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+ClarityOS Documents is not a law firm and does not give legal advice. It provides what laws such as the US ESIGN Act, UETA and the EU's eIDAS regulation look for in a simple electronic signature: consent to electronic records, a record of who signed, when and how, optional identity checks, and a sealed copy that shows any change. Every install has a page at `/electronic-signatures` saying which documents it is meant for, and senders confirm it before each send. Whether that is enough for a particular document depends on the document, the parties and the law that applies; ask a lawyer when it matters. The organization running an install is responsible for its terms and privacy policy, its support address, retention settings and signers' data requests.
 
-The project has no email address of its own. Report a security problem privately through GitHub, as [SECURITY.md](SECURITY.md) describes. For help with one particular site that runs SignuDoc, write to the organization that runs it.
+## License and attribution
 
-## Legal disclaimer
+ClarityOS Documents is based on [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc), an open source e-signature app by Nyllon Software, and is distributed under the same [MIT License](LICENSE) (Copyright © 2026 Nyllon Software). It redistributes third-party assets, including bundled fonts and PDF.js, under their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSES](LICENSES).
 
-**SignuDoc is an independent open source project. It is not affiliated with, associated with, authorized by, endorsed by, sponsored by, or in any way officially connected with DocuSign, Inc., or any of its subsidiaries or affiliates.** SignuDoc is not a DocuSign product, is not built on DocuSign's software or services, and does not use DocuSign's code.
-
-"DocuSign" and related names, marks and logos are trademarks or registered trademarks of DocuSign, Inc. in the United States and other countries. They are used in this repository only to identify DocuSign's products for the purpose of comparison. No claim is made to any of them, and their use does not imply any relationship with, or approval by, DocuSign, Inc. All other product and company names, including Vercel, Neon and Resend, are trademarks of their respective owners, and SignuDoc is not affiliated with or endorsed by them either.
-
-The comparisons on this page were made in good faith from DocuSign's publicly available website and plan documentation as of November 2026, for its US eSignature plans, and from SignuDoc's own code. DocuSign's features, plans and prices change, vary by country and contract, and may differ from what is described here. Nothing on this page is a statement by DocuSign. Check [DocuSign's own website](https://www.docusign.com) for current and authoritative information before you rely on any of it, and tell us through a GitHub issue if something here is out of date or wrong so that it can be corrected.
-
-The cost figures are estimates for illustration, not quotes. What you pay depends on your own use and on the prices of the services your install runs on.
-
-SignuDoc is provided "as is", without warranty of any kind, as the [MIT License](LICENSE) sets out. Nothing in this repository is legal advice. Whether an electronic signature is valid or enforceable for a particular document depends on the law that applies to it; ask a qualified lawyer.
+The software is provided "as is", without warranty of any kind, as the MIT License sets out. All product and company names, including Vercel, Neon and Resend, are trademarks of their respective owners.
