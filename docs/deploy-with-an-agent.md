@@ -25,7 +25,7 @@ The person you are working for is called "the person" below.
 Open this address (it is the "Deploy to Vercel" button in the [README](../README.md)):
 
 ```
-https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNYLLON-SOFTWARE%2FSignuDoc&project-name=signudoc&repository-name=signudoc&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22resend%22%2C%22productSlug%22%3A%22resend-email%22%2C%22protocol%22%3A%22messaging%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D
+https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyamcru%2FSignuDoc&project-name=clarityos-documents&repository-name=clarityos-documents&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22resend%22%2C%22productSlug%22%3A%22resend-email%22%2C%22protocol%22%3A%22messaging%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D&demo-title=ClarityOS%20Documents&demo-description=The%20document-signing%20module%20of%20ClarityOS.%20Upload%20a%20PDF%2C%20place%20fields%2C%20send%20signing%20links%2C%20and%20keep%20the%20sealed%20copy%20with%20its%20certificate%20of%20completion.&demo-url=https%3A%2F%2Fgithub.com%2Fyamcru%2FSignuDoc&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2Fyamcru%2FSignuDoc%2Fmain%2Fdocs%2Fimages%2Fclarityos-documents-banner.png
 ```
 
 ## 2. Create the copy on GitHub

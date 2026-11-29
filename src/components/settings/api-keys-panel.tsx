@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 
 import type { ApiKeySummary } from "@/lib/api-keys";
+import { DOCS_BASE_URL, PRODUCT_NAME } from "@/lib/branding";
 
 // API keys for the public API (/api/v1). Administrators only. A new key is
 // shown once, right after it is made, and never again.
 
 const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
-const API_DOCS_URL =
-  "https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/api.md";
+const API_DOCS_URL = `${DOCS_BASE_URL}/api.md`;
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
@@ -216,7 +216,7 @@ export function ApiKeysPanel() {
             rel="noreferrer"
             target="_blank"
           >
-            SignuDoc API
+            {PRODUCT_NAME} API
           </a>
           . A key acts as the administrator who made it: what it sends shows in
           their documents. Keys skip two-step sign-in, so keep them in the

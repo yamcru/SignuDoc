@@ -12,6 +12,7 @@ import {
 } from "../types/domain.ts";
 
 import { webhookEventTypes } from "../webhooks/events.ts";
+import { PRODUCT_NAME } from "../branding.ts";
 
 const errorResponse = {
   content: {
@@ -436,9 +437,8 @@ export function buildOpenApiDocument(
       },
     },
     info: {
-      description:
-        "Create, send and track envelopes on a SignuDoc install. See docs/api.md in the SignuDoc repository.",
-      title: "SignuDoc API",
+      description: `Create, send and track envelopes on a ${PRODUCT_NAME} install. See docs/api.md in the repository.`,
+      title: `${PRODUCT_NAME} API`,
       version: "1",
     },
     openapi: "3.1.0",

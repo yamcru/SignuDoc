@@ -5,11 +5,11 @@ import { PublicDocumentShell } from "@/components/layout/public-document-shell";
 import { requireHostedMode } from "@/lib/hosted-pages";
 import { buildLegalContactParts } from "@/lib/legal";
 import { findPublicSupportAddress } from "@/lib/public-contact";
+import { PRODUCT_NAME } from "@/lib/branding";
 
 export const metadata: Metadata = {
-  description:
-    "Read SignuDoc's accessibility statement, current accessibility features, known limitations, and how to request assistance.",
-  title: "Accessibility Statement | SignuDoc",
+  description: `Read ${PRODUCT_NAME}'s accessibility statement, current accessibility features, known limitations, and how to request assistance.`,
+  title: `Accessibility Statement | ${PRODUCT_NAME}`,
 };
 
 export default async function AccessibilityPage() {
@@ -19,7 +19,7 @@ export default async function AccessibilityPage() {
 
   return (
     <PublicDocumentShell
-      description="SignuDoc is committed to improving accessibility for people with disabilities. This statement describes what is currently supported, the known limitations in our launch-stage product, and how to request assistance or accommodation."
+      description={`${PRODUCT_NAME} is committed to improving accessibility for people with disabilities. This statement describes what is currently supported, the known limitations in our launch-stage product, and how to request assistance or accommodation.`}
       lastUpdated="March 25, 2026"
       title="Accessibility Statement"
     >
@@ -28,13 +28,13 @@ export default async function AccessibilityPage() {
           Commitment
         </h2>
         <p>
-          We want SignuDoc to be usable by as many people as possible, including
-          people who rely on keyboard navigation, screen readers, zoom, or other
-          assistive technologies. We use accessibility best practices and treat
-          accessibility feedback as a product priority.
+          We want {PRODUCT_NAME} to be usable by as many people as possible,
+          including people who rely on keyboard navigation, screen readers,
+          zoom, or other assistive technologies. We use accessibility best
+          practices and treat accessibility feedback as a product priority.
         </p>
         <p>
-          SignuDoc is still a launch-stage product, and some parts of the
+          {PRODUCT_NAME} is still a launch-stage product, and some parts of the
           experience are more accessible than others. This statement is intended
           to be candid about the current state of the product and the help that
           is available right now.
@@ -80,8 +80,8 @@ export default async function AccessibilityPage() {
           </li>
           <li>
             Some uploaded PDFs may contain scanned images, complex layouts, or
-            third-party accessibility issues that SignuDoc cannot fully correct
-            at display time.
+            third-party accessibility issues that {PRODUCT_NAME} cannot fully
+            correct at display time.
           </li>
         </ul>
       </section>
@@ -114,8 +114,8 @@ export default async function AccessibilityPage() {
         </h2>
         <p>
           We use WCAG 2.2 Level AA as a practical reference point when planning
-          improvements, but we do not claim that every part of SignuDoc fully
-          conforms today.
+          improvements, but we do not claim that every part of {PRODUCT_NAME}{" "}
+          fully conforms today.
         </p>
         <p>
           Our near-term focus includes improving the accessibility of the

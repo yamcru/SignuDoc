@@ -15,6 +15,7 @@ import { signingSecretsFor } from "./endpoints.ts";
 import { WEBHOOK_TEST_EVENT } from "./events.ts";
 import { postWebhook, type WebhookPostResult } from "./safe-post.ts";
 import { webhookHeaders } from "./signing.ts";
+import { PRODUCT_NAME } from "../branding.ts";
 
 // Sending deliveries. A drain claims the deliveries that are due, sends
 // them, and records what happened: delivered on a 2xx answer, otherwise a
@@ -556,7 +557,9 @@ export async function sendTestWebhook(
   const now = nowInSeconds();
   const id = `msg_${randomUUID().replaceAll("-", "")}`;
   const payload: WebhookPayload = {
-    data: { message: "A test event from SignuDoc. No envelope changed." },
+    data: {
+      message: `A test event from ${PRODUCT_NAME}. No envelope changed.`,
+    },
     timestamp: new Date(now * 1000).toISOString(),
     type: WEBHOOK_TEST_EVENT,
   };

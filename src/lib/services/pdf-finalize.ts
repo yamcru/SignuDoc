@@ -40,6 +40,7 @@ import {
   type StorageObjectRef,
   type StorageService,
 } from "./storage.ts";
+import { PRODUCT_NAME } from "../branding.ts";
 
 const DEFAULT_AUDIT_PAGE_SIZE = {
   height: 792,
@@ -607,8 +608,8 @@ function getEnvelopeStatusLabel(status: EnvelopeRecord["status"]): string {
 
 function getCertificateTitle(envelope: EnvelopeRecord): string {
   return envelope.status === "completed"
-    ? "SignuDoc Certificate of Completion"
-    : "SignuDoc Audit Certificate";
+    ? `${PRODUCT_NAME} Certificate of Completion`
+    : `${PRODUCT_NAME} Audit Certificate`;
 }
 
 function getTerminalTimestampLabel(envelope: EnvelopeRecord): string {
@@ -2472,7 +2473,7 @@ export async function renderEnvelopeCertificatePdf(
     signers: input.signers,
   });
   pdfDocument.setTitle(`Audit certificate: ${input.envelope.title}`);
-  pdfDocument.setProducer("SignuDoc");
+  pdfDocument.setProducer(PRODUCT_NAME);
 
   return seal(pdfDocument, "certificate");
 }

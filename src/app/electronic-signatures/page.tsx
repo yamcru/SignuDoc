@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 
 import { PublicDocumentShell } from "@/components/layout/public-document-shell";
-import { buildBranding } from "@/lib/branding";
+import { buildBranding, PRODUCT_NAME } from "@/lib/branding";
 import {
   EU_LIMITS,
   PERMITTED_USE_VERSION,
@@ -45,7 +45,7 @@ export default async function ElectronicSignaturesPage() {
 
   return (
     <PublicDocumentShell
-      description={`${productName} uses Signudoc to collect electronic signatures. This page says which documents that is meant for, and which it is not.`}
+      description={`${productName} uses ${PRODUCT_NAME} to collect electronic signatures. This page says which documents that is meant for, and which it is not.`}
       lastUpdated={PERMITTED_USE_VERSION}
       title="What this is for"
     >

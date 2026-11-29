@@ -7,9 +7,13 @@ import {
   buildRateLimitKey,
 } from "@/lib/security/route-controls";
 import { getClientIpAddress, getRequestPathname } from "@/lib/security/request";
-import { checkForUpdate, getUpdateStatus } from "@/lib/software-update";
+import {
+  checkForUpdate,
+  getUpdateSource,
+  getUpdateStatus,
+} from "@/lib/software-update";
 
-// "Check for updates" in the SignuDoc section of Settings: whether a newer
+// "Check for updates" in the Software section of Settings: whether a newer
 // release than the running version has been published. The page itself
 // shows the running version without asking GitHub.
 
@@ -35,8 +39,17 @@ export async function POST(request: Request) {
     return rateLimitResponse;
   }
 
+  const source = getUpdateSource();
+
+  if (!source) {
+    return NextResponse.json(
+      { error: "Release checks are turned off for this site." },
+      { status: 409 },
+    );
+  }
+
   try {
-    return NextResponse.json(getUpdateStatus(await checkForUpdate()));
+    return NextResponse.json(getUpdateStatus(await checkForUpdate({ source })));
   } catch (error) {
     logRouteError(error, {
       category: "update_check_failure",

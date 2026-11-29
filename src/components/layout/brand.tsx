@@ -85,27 +85,24 @@ export function BrandLogo({
   );
 }
 
-/** The signature stroke on a tile in the accent color. Decorative: the link carries the name. */
+/** The ClarityOS mark on a tile in the accent color. Decorative: the link carries the name. */
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-[0.5625rem] bg-(--accent)",
+        "inline-flex size-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-(--accent)",
         className,
       )}
     >
-      <svg
-        fill="none"
-        height="16"
-        stroke="#fff"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2.4"
-        viewBox="0 0 24 24"
-        width="16"
-      >
-        <path d="M4 16c3 0 4-8 7-8s2 7 5 7 2-3 4-3" />
+      <svg fill="none" height="16" viewBox="0 0 24 24" width="16">
+        <path
+          d="M16.2 7.3A6.6 6.6 0 1 0 16.2 16.7"
+          stroke="#fff"
+          strokeLinecap="round"
+          strokeWidth="2.6"
+        />
+        <circle cx="18" cy="12" fill="#fff" r="1.7" />
       </svg>
     </span>
   );

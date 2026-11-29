@@ -8,6 +8,7 @@ import type { PDFDocument } from "pdf-lib";
 
 import { truncateToWholeCharacters } from "../text-truncate.ts";
 import { children, elementBytes, readTlv } from "./der.ts";
+import { PRODUCT_NAME } from "../branding.ts";
 
 // A PAdES baseline (B-B, or B-T with a timestamp) seal on a finished PDF.
 //
@@ -395,7 +396,7 @@ export async function saveSealedPdf(
   const signingTime = options.signingTime ?? new Date();
 
   pdflibAddPlaceholder({
-    appName: "SignuDoc",
+    appName: PRODUCT_NAME,
     contactInfo: options.contactInfo ?? "",
     location: options.location ?? "",
     name: options.name,

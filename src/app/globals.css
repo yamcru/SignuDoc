@@ -45,7 +45,7 @@
 
 /*
  * Soft Studio. A pale blue-grey page, white rounded cards that sit on it
- * without borders, one violet for anything the person can act on, and
+ * without borders, one blue for anything the person can act on, and
  * status shown as tinted pills. Red is kept for errors and for actions that
  * cannot be undone.
  */
@@ -62,13 +62,13 @@
    * The accent and its shades. An install with its own color replaces all
    * of these together, from a rule the layout adds (see brand-color.ts).
    */
-  --accent: #5340d6;
-  --accent-rgb: 83 64 214;
-  --accent-hover: #4433b8;
-  --accent-soft: #ece9fd;
-  --accent-soft-hover: #e0dbfb;
-  --accent-softer: #f4f2ff;
-  --accent-ink: #4433b8;
+  --accent: #2b59c3;
+  --accent-rgb: 43 89 195;
+  --accent-hover: #244ba4;
+  --accent-soft: #e8edf8;
+  --accent-soft-hover: #d9e1f4;
+  --accent-softer: #f1f4fb;
+  --accent-ink: #244ba4;
   --danger: #b42318;
   --danger-hover: #912018;
   --danger-soft: #fdebea;
