@@ -1,20 +1,18 @@
-// Whether a newer SignuDoc has been released, for the SignuDoc section of
-// Settings. The running version is baked in at build time (next.config.ts);
-// the latest one is the newest GitHub Release of the project, read from
-// GitHub's public API without a token. That API allows 60 requests an hour
-// per address, and a Vercel function shares its address with others, so the
-// answer is kept for a while and a failure is reported, never thrown.
+import { PRODUCT_NAME } from "./branding.ts";
 
-export const UPSTREAM_OWNER = "NYLLON-SOFTWARE";
-export const UPSTREAM_REPO = "SignuDoc";
-export const UPSTREAM_SLUG = `${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
-export const UPSTREAM_RELEASES_URL = `https://github.com/${UPSTREAM_SLUG}/releases`;
+// Whether a newer release has been published, for the Software section of
+// Settings. The running version is baked in at build time (next.config.ts);
+// the latest one is the newest GitHub Release of the repository named by
+// UPDATE_CHECK_REPOSITORY ("owner/repo"), read from GitHub's public API
+// without a token. Without that variable release checks are off, so an
+// install never offers releases from a project it does not follow. That API
+// allows 60 requests an hour per address, and a Vercel function shares its
+// address with others, so the answer is kept for a while and a failure is
+// reported, never thrown.
+
 export const UPDATE_WORKFLOW_FILE = "update-signudoc.yml";
 export const UPDATE_WORKFLOW_PATH = `.github/workflows/${UPDATE_WORKFLOW_FILE}`;
-export const UPDATE_DOCS_URL = `https://github.com/${UPSTREAM_SLUG}/blob/main/docs/self-hosting.md#keep-your-install-up-to-date`;
-export const UPDATE_WORKFLOW_SOURCE_URL = `https://raw.githubusercontent.com/${UPSTREAM_SLUG}/main/${UPDATE_WORKFLOW_PATH}`;
 
-const LATEST_RELEASE_API = `https://api.github.com/repos/${UPSTREAM_SLUG}/releases/latest`;
 const SUCCESS_TTL_MS = 30 * 60 * 1000;
 const FAILURE_TTL_MS = 5 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 8_000;
@@ -56,17 +54,51 @@ export type UpdateCheck =
       ok: false;
     };
 
+/** The GitHub repository whose releases this install follows. */
+export type UpdateSource = {
+  docsUrl: string;
+  latestReleaseApi: string;
+  releasesUrl: string;
+  slug: string;
+  workflowSourceUrl: string;
+};
+
 export type UpdateStatus = {
   check: UpdateCheck | null;
   commit: string | null;
   current: string;
-  docsUrl: string;
-  releasesUrl: string;
   repository: DeployRepository | null;
-  workflowSourceUrl: string;
+  /** Null when release checks are off. */
+  source: UpdateSource | null;
 };
 
 type Env = Record<string, string | undefined>;
+
+const SLUG = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
+
+/**
+ * The repository named by UPDATE_CHECK_REPOSITORY, as "owner/repo" or its
+ * github.com address. Null, and release checks off, when it is unset or
+ * not a repository name.
+ */
+export function getUpdateSource(env: Env = process.env): UpdateSource | null {
+  const raw = env.UPDATE_CHECK_REPOSITORY?.trim() ?? "";
+  const slug = raw
+    .replace(/^https:\/\/github\.com\//i, "")
+    .replace(/(\.git)?\/?$/i, "");
+
+  if (!SLUG.test(slug) || slug.split("/").some((part) => /^\.+$/.test(part))) {
+    return null;
+  }
+
+  return {
+    docsUrl: `https://github.com/${slug}/blob/main/docs/self-hosting.md#keep-your-install-up-to-date`,
+    latestReleaseApi: `https://api.github.com/repos/${slug}/releases/latest`,
+    releasesUrl: `https://github.com/${slug}/releases`,
+    slug,
+    workflowSourceUrl: `https://raw.githubusercontent.com/${slug}/main/${UPDATE_WORKFLOW_PATH}`,
+  };
+}
 
 /** The version this deployment was built from, from package.json. */
 export function getRunningVersion(env?: Env): string {
@@ -94,6 +126,7 @@ const NAME_PART = /^[A-Za-z0-9_.-]{1,100}$/;
  */
 export function getDeployRepository(
   env: Env = process.env,
+  upstreamSlug: string | null = getUpdateSource(env)?.slug ?? null,
 ): DeployRepository | null {
   if (env.VERCEL_GIT_PROVIDER !== "github") {
     return null;
@@ -121,7 +154,8 @@ export function getDeployRepository(
     addWorkflowUrl: `${url}/new/${encodeURIComponent(branch)}?filename=${encodeURIComponent(UPDATE_WORKFLOW_PATH)}`,
     branch,
     isUpstream:
-      `${owner}/${slug}`.toLowerCase() === UPSTREAM_SLUG.toLowerCase(),
+      upstreamSlug !== null &&
+      `${owner}/${slug}`.toLowerCase() === upstreamSlug.toLowerCase(),
     owner,
     slug,
     url,
@@ -175,7 +209,10 @@ export function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-export function toReleaseInfo(payload: unknown): ReleaseInfo | null {
+export function toReleaseInfo(
+  payload: unknown,
+  source: UpdateSource,
+): ReleaseInfo | null {
   if (!payload || typeof payload !== "object") {
     return null;
   }
@@ -190,15 +227,15 @@ export function toReleaseInfo(payload: unknown): ReleaseInfo | null {
 
   const version = parsed.core.join(".") + (parsed.pre ? `-${parsed.pre}` : "");
   const htmlUrl = typeof record.html_url === "string" ? record.html_url : "";
-  // Only ever link to the project's own releases.
-  const url = htmlUrl.startsWith(`https://github.com/${UPSTREAM_SLUG}/`)
+  // Only ever link to the followed repository's own releases.
+  const url = htmlUrl.startsWith(`https://github.com/${source.slug}/`)
     ? htmlUrl
-    : `${UPSTREAM_RELEASES_URL}/tag/${encodeURIComponent(tag)}`;
+    : `${source.releasesUrl}/tag/${encodeURIComponent(tag)}`;
   const body = typeof record.body === "string" ? record.body.trim() : "";
   const name =
     typeof record.name === "string" && record.name.trim()
       ? record.name.trim()
-      : `SignuDoc ${version}`;
+      : `${PRODUCT_NAME} ${version}`;
 
   return {
     name: name.slice(0, 200),
@@ -213,7 +250,7 @@ export function toReleaseInfo(payload: unknown): ReleaseInfo | null {
   };
 }
 
-type CacheEntry = { expiresAt: number; value: UpdateCheck };
+type CacheEntry = { expiresAt: number; slug: string; value: UpdateCheck };
 
 const cacheHolder = globalThis as typeof globalThis & {
   __signudocUpdateCheck?: CacheEntry;
@@ -232,21 +269,29 @@ export async function checkForUpdate({
   current = getRunningVersion(),
   fetchImpl = fetch,
   now = Date.now,
+  source,
 }: {
   current?: string;
   fetchImpl?: typeof fetch;
   now?: () => number;
-} = {}): Promise<UpdateCheck> {
+  source: UpdateSource;
+}): Promise<UpdateCheck> {
   const cached = cacheHolder.__signudocUpdateCheck;
 
-  if (cached && cached.expiresAt > now() && cached.value.current === current) {
+  if (
+    cached &&
+    cached.expiresAt > now() &&
+    cached.slug === source.slug &&
+    cached.value.current === current
+  ) {
     return cached.value;
   }
 
-  const value = await fetchLatest(current, fetchImpl, now);
+  const value = await fetchLatest(current, source, fetchImpl, now);
 
   cacheHolder.__signudocUpdateCheck = {
     expiresAt: now() + (value.ok ? SUCCESS_TTL_MS : FAILURE_TTL_MS),
+    slug: source.slug,
     value,
   };
 
@@ -255,6 +300,7 @@ export async function checkForUpdate({
 
 async function fetchLatest(
   current: string,
+  source: UpdateSource,
   fetchImpl: typeof fetch,
   now: () => number,
 ): Promise<UpdateCheck> {
@@ -269,11 +315,11 @@ async function fetchLatest(
   let response: Response;
 
   try {
-    response = await fetchImpl(LATEST_RELEASE_API, {
+    response = await fetchImpl(source.latestReleaseApi, {
       cache: "no-store",
       headers: {
         accept: "application/vnd.github+json",
-        "user-agent": "SignuDoc-update-check",
+        "user-agent": "ClarityOS-Documents-update-check",
         "x-github-api-version": "2022-11-28",
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -283,7 +329,7 @@ async function fetchLatest(
   }
 
   if (response.status === 404) {
-    return fail("SignuDoc has no published release yet.");
+    return fail(`${source.slug} has no published release yet.`);
   }
 
   if (response.status === 403 || response.status === 429) {
@@ -298,7 +344,7 @@ async function fetchLatest(
     );
   }
 
-  const latest = toReleaseInfo(await response.json().catch(() => null));
+  const latest = toReleaseInfo(await response.json().catch(() => null), source);
 
   if (!latest) {
     return fail("GitHub's answer could not be read. Try again later.");
@@ -321,9 +367,7 @@ export function getUpdateStatus(
     check,
     commit: getRunningCommit(env ?? process.env),
     current: getRunningVersion(env),
-    docsUrl: UPDATE_DOCS_URL,
-    releasesUrl: UPSTREAM_RELEASES_URL,
     repository: getDeployRepository(env ?? process.env),
-    workflowSourceUrl: UPDATE_WORKFLOW_SOURCE_URL,
+    source: getUpdateSource(env ?? process.env),
   };
 }

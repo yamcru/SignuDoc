@@ -6,10 +6,14 @@
 # Vercel builds a preview of the pull request; merging it deploys the new
 # version, and the production build applies any database changes.
 #
-# It runs every Monday and whenever you press "Run workflow" on the
-# Actions tab. Your own changes to the code are kept: the release is merged
-# with them, and when both changed the same lines the run stops and lists
-# the files instead of opening a pull request.
+# It runs whenever you press "Run workflow" on the Actions tab, and every
+# Monday only when the repository variable SIGNUDOC_SCHEDULED_UPDATES is 1
+# (off by default, so a rebranded copy is never offered upstream releases
+# unasked). The repository variable SIGNUDOC_UPSTREAM ("owner/repo") changes
+# where releases come from; NYLLON-SOFTWARE/SignuDoc when unset. Your own
+# changes to the code are kept: the release is merged with them, and when
+# both changed the same lines the run stops and lists the files instead of
+# opening a pull request.
 #
 # It needs no setup, with two optional extras (docs/self-hosting.md, "Keep
 # your install up to date"):
@@ -63,12 +67,14 @@ jobs:
   update:
     name: Bring in the latest release
     # Expressions compare strings without regard to case.
-    if: github.repository != 'NYLLON-SOFTWARE/SignuDoc'
+    if: >-
+      github.repository != 'NYLLON-SOFTWARE/SignuDoc' &&
+      (github.event_name != 'schedule' || vars.SIGNUDOC_SCHEDULED_UPDATES == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      UPSTREAM: NYLLON-SOFTWARE/SignuDoc
-      UPSTREAM_GIT_URL: https://github.com/NYLLON-SOFTWARE/SignuDoc.git
+      UPSTREAM: ${{ vars.SIGNUDOC_UPSTREAM || 'NYLLON-SOFTWARE/SignuDoc' }}
+      UPSTREAM_GIT_URL: https://github.com/${{ vars.SIGNUDOC_UPSTREAM || 'NYLLON-SOFTWARE/SignuDoc' }}.git
       GH_TOKEN: ${{ secrets.SIGNUDOC_UPDATE_TOKEN || github.token }}
       HAS_UPDATE_TOKEN: ${{ secrets.SIGNUDOC_UPDATE_TOKEN != '' }}
       REQUESTED_VERSION: ${{ inputs.version }}

@@ -3,12 +3,14 @@
 import { useState } from "react";
 
 import { ShellButton } from "@/components/shared/form-shell";
-import type { UpdateStatus } from "@/lib/software-update";
+import { PRODUCT_NAME } from "@/lib/branding";
+import type { UpdateSource, UpdateStatus } from "@/lib/software-update";
 
-// The SignuDoc section of Settings, for the administrator: the version this
-// install runs, a button that asks GitHub whether a newer one is out, and
-// how to take it. Updating happens in the install's own GitHub repository,
-// not here: a workflow there opens a pull request, and Vercel deploys it.
+// The Software section of Settings, for the administrator: the version this
+// install runs and, when UPDATE_CHECK_REPOSITORY names the repository it
+// follows, a button that asks GitHub whether a newer one is out, and how to
+// take it. Updating happens in the install's own GitHub repository, not
+// here: a workflow there opens a pull request, and Vercel deploys it.
 
 const linkClassName =
   "font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4";
@@ -22,6 +24,7 @@ export function UpdatesPanel({
   const [isChecking, setIsChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const check = status.check;
+  const source = status.source;
 
   async function checkNow() {
     setIsChecking(true);
@@ -53,16 +56,16 @@ export function UpdatesPanel({
       className="panel scroll-mt-6 p-6 sm:p-8"
       data-animate="enter"
       data-animate-delay="2"
-      id="signudoc"
+      id="software"
     >
       <div className="space-y-6">
         <div className="space-y-2">
           <p className="section-eyebrow">Administrator</p>
           <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            SignuDoc
+            Software
           </h2>
           <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-            This site runs SignuDoc version{" "}
+            This site runs {PRODUCT_NAME} version{" "}
             <span
               className="font-bold text-(--fg)"
               data-testid="running-version"
@@ -75,85 +78,126 @@ export function UpdatesPanel({
                 (commit <code className="text-(--fg)">{status.commit}</code>)
               </>
             ) : null}
-            . New versions are published on{" "}
-            <a
-              className={linkClassName}
-              href={status.releasesUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
-              GitHub
-            </a>
-            .
-          </p>
-        </div>
-
-        <ShellButton
-          className="w-fit"
-          loading={isChecking}
-          onClick={checkNow}
-          variant="secondary"
-        >
-          {isChecking ? "Checking..." : "Check for updates"}
-        </ShellButton>
-
-        {error ? (
-          <p className="notice notice-danger" role="alert">
-            {error}
-          </p>
-        ) : null}
-
-        {check && !error ? (
-          check.ok ? (
-            check.updateAvailable ? (
-              <div className="space-y-4" role="status">
-                <p className="notice notice-accent">
-                  <strong>{check.latest.name}</strong> is out. This site runs{" "}
-                  {check.current}.
-                </p>
-                {check.latest.notes ? (
-                  <div className="space-y-2">
-                    <h3 className="text-base font-extrabold text-(--fg)">
-                      What&apos;s new
-                    </h3>
-                    <div className="max-h-80 space-y-1 overflow-y-auto rounded-2xl bg-(--surface) px-5 py-4 text-sm leading-6 text-(--secondary)">
-                      <ReleaseNotes notes={check.latest.notes} />
-                    </div>
-                  </div>
-                ) : null}
+            .{" "}
+            {source ? (
+              <>
+                New versions are published on{" "}
                 <a
                   className={linkClassName}
-                  href={check.latest.url}
+                  href={source.releasesUrl}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  Read the release on GitHub
+                  GitHub
                 </a>
-              </div>
+                .
+              </>
             ) : (
-              <p className="notice notice-success" role="status">
-                You are up to date. {check.latest.version} is the latest
-                release.
+              <>
+                Release checks are off. Set UPDATE_CHECK_REPOSITORY to the
+                GitHub repository whose releases this site should follow to turn
+                them on.
+              </>
+            )}
+          </p>
+        </div>
+
+        {source ? (
+          <UpdateCheckControls
+            check={check}
+            checkNow={checkNow}
+            error={error}
+            isChecking={isChecking}
+            source={source}
+            status={status}
+          />
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+function UpdateCheckControls({
+  check,
+  checkNow,
+  error,
+  isChecking,
+  source,
+  status,
+}: {
+  check: UpdateStatus["check"];
+  checkNow: () => void;
+  error: string | null;
+  isChecking: boolean;
+  source: UpdateSource;
+  status: UpdateStatus;
+}) {
+  return (
+    <>
+      <ShellButton
+        className="w-fit"
+        loading={isChecking}
+        onClick={checkNow}
+        variant="secondary"
+      >
+        {isChecking ? "Checking..." : "Check for updates"}
+      </ShellButton>
+
+      {error ? (
+        <p className="notice notice-danger" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {check && !error ? (
+        check.ok ? (
+          check.updateAvailable ? (
+            <div className="space-y-4" role="status">
+              <p className="notice notice-accent">
+                <strong>{check.latest.name}</strong> is out. This site runs{" "}
+                {check.current}.
               </p>
-            )
-          ) : (
-            <p className="notice notice-warning" role="status">
-              {check.error}{" "}
+              {check.latest.notes ? (
+                <div className="space-y-2">
+                  <h3 className="text-base font-extrabold text-(--fg)">
+                    What&apos;s new
+                  </h3>
+                  <div className="max-h-80 space-y-1 overflow-y-auto rounded-2xl bg-(--surface) px-5 py-4 text-sm leading-6 text-(--secondary)">
+                    <ReleaseNotes notes={check.latest.notes} />
+                  </div>
+                </div>
+              ) : null}
               <a
                 className={linkClassName}
-                href={status.releasesUrl}
+                href={check.latest.url}
                 rel="noreferrer"
                 target="_blank"
               >
-                See the releases
+                Read the release on GitHub
               </a>
+            </div>
+          ) : (
+            <p className="notice notice-success" role="status">
+              You are up to date. {check.latest.version} is the latest release.
             </p>
           )
-        ) : null}
+        ) : (
+          <p className="notice notice-warning" role="status">
+            {check.error}{" "}
+            <a
+              className={linkClassName}
+              href={source.releasesUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              See the releases
+            </a>
+          </p>
+        )
+      ) : null}
 
-        <HowToUpdate status={status} />
-      </div>
-    </section>
+      <HowToUpdate source={source} status={status} />
+    </>
   );
 }
 
@@ -193,7 +237,13 @@ function ReleaseNotes({ notes }: { notes: string }) {
   });
 }
 
-function HowToUpdate({ status }: { status: UpdateStatus }) {
+function HowToUpdate({
+  source,
+  status,
+}: {
+  source: UpdateSource;
+  status: UpdateStatus;
+}) {
   const repository = status.repository;
 
   return (
@@ -214,8 +264,9 @@ function HowToUpdate({ status }: { status: UpdateStatus }) {
               >
                 {repository.owner}/{repository.slug}
               </a>
-              , open the Update SignuDoc workflow and press{" "}
-              <strong className="text-(--fg)">Run workflow</strong>. It also
+              , open the update workflow and press{" "}
+              <strong className="text-(--fg)">Run workflow</strong>. With the
+              repository variable SIGNUDOC_SCHEDULED_UPDATES set to 1 it also
               runs by itself once a week.
             </li>
             <li>
@@ -249,7 +300,7 @@ function HowToUpdate({ status }: { status: UpdateStatus }) {
             in your repository once and paste in{" "}
             <a
               className={linkClassName}
-              href={status.workflowSourceUrl}
+              href={source.workflowSourceUrl}
               rel="noreferrer"
               target="_blank"
             >
@@ -258,7 +309,7 @@ function HowToUpdate({ status }: { status: UpdateStatus }) {
             . The{" "}
             <a
               className={linkClassName}
-              href={status.docsUrl}
+              href={source.docsUrl}
               rel="noreferrer"
               target="_blank"
             >
@@ -273,7 +324,7 @@ function HowToUpdate({ status }: { status: UpdateStatus }) {
           then deploy it. The{" "}
           <a
             className={linkClassName}
-            href={status.docsUrl}
+            href={source.docsUrl}
             rel="noreferrer"
             target="_blank"
           >

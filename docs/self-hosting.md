@@ -78,11 +78,11 @@ After this, preview deployments have no database and open on the page that asks 
 
 The Deploy button makes a copy of this repository in your GitHub account, and Vercel deploys every push to it. A copy does not receive new versions by itself: an update means bringing a new [release](https://github.com/NYLLON-SOFTWARE/SignuDoc/releases) into your copy. Vercel then builds it, and the production build applies any new database migrations.
 
-**See whether there is one.** Sign in as the administrator and open Settings. The SignuDoc section shows the version the site runs; **Check for updates** asks GitHub for the latest release and shows what is new in it.
+**See whether there is one.** Sign in as the administrator and open Settings. The Software section shows the version the site runs. Release checks are off unless the environment variable `UPDATE_CHECK_REPOSITORY` names the GitHub repository (`owner/repo`) whose releases the site follows, such as `NYLLON-SOFTWARE/SignuDoc`; with it, **Check for updates** asks GitHub for that repository's latest release and shows what is new in it.
 
 **Take it with the update workflow.** Your copy has a GitHub Actions workflow, `.github/workflows/update-signudoc.yml`, that does the git work for you:
 
-1. In your repository on GitHub, open **Actions**, then **Update SignuDoc**, and press **Run workflow**. (Settings in SignuDoc links straight there.) It also runs by itself every Monday.
+1. In your repository on GitHub, open **Actions**, then **Update SignuDoc**, and press **Run workflow**. (Settings, Software links straight there when release checks are on.) It also runs by itself every Monday when the repository variable `SIGNUDOC_SCHEDULED_UPDATES` is `1`; it is off by default. The repository variable `SIGNUDOC_UPSTREAM` (`owner/repo`) changes which repository releases are taken from.
 2. It merges the release with your copy on a branch named `signudoc-update/<version>` and opens a pull request. Vercel builds a preview of that branch.
 3. Look at the preview, then merge the pull request. Vercel deploys it to your site.
 
@@ -101,7 +101,7 @@ Two optional settings in your repository on GitHub:
 - **Let the workflow open the pull request.** In Settings, Actions, General, under Workflow permissions, tick **Allow GitHub Actions to create and approve pull requests**. Without it the workflow pushes the branch and its summary links to the page where you open the pull request with one click.
 - **`SIGNUDOC_UPDATE_TOKEN`**, a repository secret (Settings, Secrets and variables, Actions). Make a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) for your copy only, with read and write access to Contents, Pull requests and Workflows. The workflow uses it instead of its own token, so it can update workflow files and does not need the setting above. Added after an update left workflow files behind, the next run brings them in with a pull request of their own.
 
-To skip the pull request, run the workflow with **Merge straight into the production branch** ticked, or set the repository variable `SIGNUDOC_AUTO_MERGE` to `1` to have the weekly run do that. It only does so when the release merges cleanly. Vercel then deploys the update without anyone looking at it first.
+To skip the pull request, run the workflow with **Merge straight into the production branch** ticked, or set the repository variable `SIGNUDOC_AUTO_MERGE` to `1` to have the weekly run (when turned on) do that. It only does so when the release merges cleanly. Vercel then deploys the update without anyone looking at it first.
 
 If Vercel deploys your site from a branch other than the repository's default branch, set the repository variable `SIGNUDOC_PRODUCTION_BRANCH` to that branch, so the workflow updates and opens pull requests against it.
 

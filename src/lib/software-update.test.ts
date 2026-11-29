@@ -8,10 +8,17 @@ import {
   getDeployRepository,
   getRunningCommit,
   getRunningVersion,
+  getUpdateSource,
+  getUpdateStatus,
   toReleaseInfo,
+  type UpdateSource,
 } from "./software-update.ts";
 
 beforeEach(() => clearUpdateCheckCache());
+
+const source = getUpdateSource({
+  UPDATE_CHECK_REPOSITORY: "NYLLON-SOFTWARE/SignuDoc",
+}) as UpdateSource;
 
 function release(overrides: Record<string, unknown> = {}) {
   return {
@@ -57,6 +64,30 @@ test("the running version and commit come from the build", () => {
     "8678487",
   );
   assert.equal(getRunningCommit({ VERCEL_GIT_COMMIT_SHA: "<script>" }), null);
+});
+
+test("release checks are off unless a repository is named", () => {
+  assert.equal(getUpdateSource({}), null);
+  assert.equal(getUpdateSource({ UPDATE_CHECK_REPOSITORY: "  " }), null);
+  assert.equal(getUpdateSource({ UPDATE_CHECK_REPOSITORY: "acme" }), null);
+  assert.equal(getUpdateSource({ UPDATE_CHECK_REPOSITORY: "acme/../x" }), null);
+  assert.equal(getUpdateSource({ UPDATE_CHECK_REPOSITORY: "../x" }), null);
+  assert.equal(getUpdateStatus(null, {}).source, null);
+  assert.deepEqual(
+    getUpdateSource({
+      UPDATE_CHECK_REPOSITORY: "https://github.com/acme/docs.git",
+    }),
+    {
+      docsUrl:
+        "https://github.com/acme/docs/blob/main/docs/self-hosting.md#keep-your-install-up-to-date",
+      latestReleaseApi:
+        "https://api.github.com/repos/acme/docs/releases/latest",
+      releasesUrl: "https://github.com/acme/docs/releases",
+      slug: "acme/docs",
+      workflowSourceUrl:
+        "https://raw.githubusercontent.com/acme/docs/main/.github/workflows/update-signudoc.yml",
+    },
+  );
 });
 
 test("the deploy repository comes from Vercel's git variables", () => {
@@ -108,6 +139,7 @@ test("a preview deployment still points at main, and upstream is recognised", ()
     VERCEL_GIT_PROVIDER: "github",
     VERCEL_GIT_REPO_OWNER: "nyllon-software",
     VERCEL_GIT_REPO_SLUG: "signudoc",
+    UPDATE_CHECK_REPOSITORY: "NYLLON-SOFTWARE/SignuDoc",
   });
 
   assert.equal(repository?.branch, "main");
@@ -115,18 +147,18 @@ test("a preview deployment still points at main, and upstream is recognised", ()
 });
 
 test("release info is read from GitHub's answer", () => {
-  assert.deepEqual(toReleaseInfo(release()), {
+  assert.deepEqual(toReleaseInfo(release(), source), {
     name: "SignuDoc 0.2.0",
     notes: "## Added\n- Update checks",
     publishedAt: "2026-11-15T10:00:00Z",
     url: "https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.2.0",
     version: "0.2.0",
   });
-  assert.equal(toReleaseInfo(release({ prerelease: true })), null);
-  assert.equal(toReleaseInfo(release({ tag_name: "latest" })), null);
+  assert.equal(toReleaseInfo(release({ prerelease: true }), source), null);
+  assert.equal(toReleaseInfo(release({ tag_name: "latest" }), source), null);
   // A link anywhere else is replaced with the project's own.
   assert.equal(
-    toReleaseInfo(release({ html_url: "https://evil.example/x" }))?.url,
+    toReleaseInfo(release({ html_url: "https://evil.example/x" }), source)?.url,
     "https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.2.0",
   );
 });
@@ -136,10 +168,12 @@ test("a newer release is an update, and the answer is cached", async () => {
   const first = await checkForUpdate({
     current: "0.1.0",
     fetchImpl: github.impl,
+    source,
   });
   const second = await checkForUpdate({
     current: "0.1.0",
     fetchImpl: github.impl,
+    source,
   });
 
   assert.equal(first.ok && first.updateAvailable, true);
@@ -152,6 +186,7 @@ test("the same release is not an update", async () => {
   const result = await checkForUpdate({
     current: "0.2.0",
     fetchImpl: github.impl,
+    source,
   });
 
   assert.equal(result.ok && result.updateAvailable, false);
@@ -163,6 +198,7 @@ test("failures are reported, not thrown, and retried sooner", async () => {
   const result = await checkForUpdate({
     current: "0.1.0",
     fetchImpl: limited.impl,
+    source,
     now: () => now,
   });
 
@@ -176,6 +212,7 @@ test("failures are reported, not thrown, and retried sooner", async () => {
   const later = await checkForUpdate({
     current: "0.1.0",
     fetchImpl: offline.impl,
+    source,
     now: () => now,
   });
 
@@ -188,6 +225,7 @@ test("failures are reported, not thrown, and retried sooner", async () => {
   const missing = await checkForUpdate({
     current: "0.1.0",
     fetchImpl: none.impl,
+    source,
   });
 
   assert.match(!missing.ok ? missing.error : "", /no published release/);
